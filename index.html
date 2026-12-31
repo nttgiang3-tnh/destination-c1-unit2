@@ -102,6 +102,32 @@ body.student .student-banner{display:block}
  .qr-row svg{width:170px;height:170px}
  .fc-card{height:min(520px,72dvh)}
 }
+
+/* ===== PowerPoint-size theory + book-style practice (31/12/2026) ===== */
+main{max-width:1400px}
+.section{font-size:clamp(1.85rem,2.9vw,2.5rem);line-height:1.5}
+.section>h2{font-size:clamp(2.2rem,4vw,3.2rem)}
+.wchip{font-size:clamp(1.6rem,2.5vw,2.15rem);padding:14px 18px}
+.theory{font-size:1em}
+.quick{font-size:clamp(1.85rem,2.9vw,2.5rem);line-height:1.5;padding:28px 34px}
+.quick .q{margin:26px 0;padding-bottom:18px;border-bottom:2px dashed #e8d48a}
+.qc-opt{font-size:.92em;padding:14px 26px}
+.qc-check{font:inherit;font-size:.8em;font-weight:800;background:#0b7a2a;color:#fff;border:0;border-radius:999px;padding:12px 30px;cursor:pointer;margin-top:12px}
+.qc-check:disabled{background:#9db8a4;cursor:default}
+.task{font-size:clamp(1.85rem,2.9vw,2.5rem);line-height:1.55}
+.task h3{font-size:1.25em}
+.task .q{margin:22px 0}
+.task .opts{display:inline}
+.task .opt{font-size:.95em;font-weight:700;background:transparent;border:0;border-bottom:3px solid transparent;border-radius:0;padding:2px 8px;color:#17301b}
+.task .opt.sel{background:#d9f2df;border-bottom:3px solid #0b7a2a}
+.task .expl{font-size:.82em}
+#homework{font-size:clamp(1rem,2.6vw,1.16rem)}
+#homework .task{font-size:1em}
+@media(max-width:760px){
+ .section{font-size:1.3rem}.wchip{font-size:1.25rem}
+ .quick,.task{font-size:1.3rem}.quick{padding:18px}
+ .section>h2{font-size:1.9rem}
+}
 </style></head><body>
 <header class="hero"><div class="hero-in"><div class="unit">UNIT 2</div><div><h1>Vocabulary</h1><p class="sub">■ Thinking and learning</p><p class="meta">Destination C1 &amp; C2 · Grammar and Vocabulary (bản thích ứng — adapted version)</p></div></div></header>
 <nav class="toc"><a href="#sec-thinking">Topic vocabulary: Thinking</a><a href="#sec-learning">Topic vocabulary: Learning</a><a href="#sec-phrasal">Phrasal verbs</a><a href="#sec-phrases">Phrases, patterns and collocations</a><a href="#sec-idioms">Idioms</a><a href="#sec-wordform">Word formation</a><a href="#homework">★ Homework 30</a><a href="#shadowing">🎤 Shadowing &amp; Speaking</a><a href="#report">🏆 Report Card</a></nav><main><div class="student-banner">📱 Chế độ học sinh: em làm bài trên điện thoại, đáp án sẽ hiện trên LCD khi giáo viên bấm Check.</div><section class="intro"><p><b>How to use:</b> Mỗi set trình bày giống sách: bảng từ, flashcards hình 3D, bài tập từng Task. Học sinh quét <b>QR từng bài</b> làm trên điện thoại (không hiện đáp án); giáo viên bấm <b>Check Answer</b> trên máy/LCD để hiện đáp án. Cuối mỗi set có <b>Quick Check 10 câu</b>. Sau khi Check, đáp án bị <b>khóa</b> và hiện giải thích tiếng Việt. Cuối bài làm <b>Homework 30</b> (format tuyển sinh 10 chuyên Anh 2026), <b>Shadowing 10 từ + 5 câu</b> và <b>Speaking</b>, rồi chụp <b>Report Card</b> gửi giáo viên.</p></section>
@@ -644,4 +670,41 @@ function checkQC2(key){if(qc2Scores[key]!=null)return;let got=0;
  const b=document.getElementById('qcbtn-'+key);b.disabled=true;b.textContent='🔒 Checked';}
 /* Student phone mode via QR: no answers / no Check on phone */
 if(new URLSearchParams(location.search).get('mode')==='student'){document.body.classList.add('student');}
-</script></body></html>
+</script>
+<script>
+/* Quick Check: Check từng câu (31/12/2026) */
+const qc2Done={};
+function checkQC2Q(key,i){
+ if(qc2Done[key+'-'+i])return;
+ const q=QC2[key][i];
+ const sel=q[1].map(function(o,j){return document.getElementById('qc-'+key+'-'+i+'-o'+j).classList.contains('sel')?j:-1;}).filter(function(j){return j>=0;});
+ if(sel.length!==1){alert('Hãy chọn một đáp án trước khi Check câu này.');return;}
+ qc2Done[key+'-'+i]=true;
+ const ok=sel[0]===q[2];
+ q[1].forEach(function(o,j){const b=document.getElementById('qc-'+key+'-'+i+'-o'+j);b.disabled=true;
+  if(j===q[2])b.classList.add('ok');else if(sel.includes(j))b.classList.add('bad');});
+ const ex=document.getElementById('qcex-'+key+'-'+i);
+ ex.className='expl '+(ok?'ok':'bad');ex.style.display='block';
+ ex.innerHTML=(ok?'✅ <b>Correct!</b> ':'❌ ')+'<b>Answer: '+'ABC'[q[2]]+'. '+q[1][q[2]]+'</b> — '+q[3];
+ const btn=document.getElementById('qcbtn-'+key+'-'+i);if(btn){btn.disabled=true;btn.textContent='🔒 Đã Check câu '+(i+1);}
+ const done=QC2[key].filter(function(_,k){return qc2Done[key+'-'+k];}).length;
+ const got=QC2[key].reduce(function(sum,qq,k){return sum+((qc2Done[key+'-'+k]&&document.getElementById('qc-'+key+'-'+k+'-o'+qq[2]).classList.contains('sel'))?1:0);},0);
+ qc2Scores[key]=got;
+ const sc=document.getElementById('qcscore-'+key);
+ if(sc)sc.textContent='Score: '+got+' / '+done+' đã Check'+(done===QC2[key].length?' (locked)':'');
+}
+/* chooseQC2 guard per question */
+chooseQC2=function(key,i,j){if(qc2Done[key+'-'+i])return;
+ QC2[key][i][1].forEach(function(o,k){document.getElementById('qc-'+key+'-'+i+'-o'+k).classList.toggle('sel',k===j);});};
+/* build per-question buttons, hide overall buttons */
+Object.keys(QC2).forEach(function(key){
+ const overall=document.getElementById('qcbtn-'+key);if(overall)overall.style.display='none';
+ QC2[key].forEach(function(q,i){
+  const ex=document.getElementById('qcex-'+key+'-'+i);if(!ex)return;
+  const b=document.createElement('button');b.className='qc-check';b.id='qcbtn-'+key+'-'+i;
+  b.textContent='Check câu '+(i+1);b.onclick=function(){checkQC2Q(key,i);};
+  ex.parentNode.insertBefore(b,ex.nextSibling);
+ });
+});
+</script>
+</body></html>
