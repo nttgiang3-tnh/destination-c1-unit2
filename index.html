@@ -611,7 +611,7 @@ function checkQC2Q(key,i){
  const ex=document.getElementById('qcex-'+key+'-'+i);
  ex.className='expl '+(ok?'ok':'bad');ex.style.display='block';
  ex.innerHTML=(ok?'✅ <b>Correct!</b> ':'❌ ')+'<b>Answer: '+'ABC'[q[2]]+'. '+q[1][q[2]]+'</b> — '+q[3];
- const btn=document.getElementById('qcbtn-'+key+'-'+i);if(btn){btn.disabled=true;btn.textContent='🔒 Đã Check câu '+(i+1);}
+ const btn=document.getElementById('qcbtn-'+key+'-'+i);if(btn){btn.disabled=true;btn.textContent='🔒 Đã Check';}
  const done=QC2[key].filter(function(_,k){return qc2Done[key+'-'+k];}).length;
  const got=QC2[key].reduce(function(sum,qq,k){return sum+((qc2Done[key+'-'+k]&&document.getElementById('qc-'+key+'-'+k+'-o'+qq[2]).classList.contains('sel'))?1:0);},0);
  qc2Scores[key]=got;
@@ -627,7 +627,7 @@ Object.keys(QC2).forEach(function(key){
  QC2[key].forEach(function(q,i){
   const ex=document.getElementById('qcex-'+key+'-'+i);if(!ex)return;
   const b=document.createElement('button');b.className='qc-check';b.id='qcbtn-'+key+'-'+i;
-  b.textContent='Check câu '+(i+1);b.onclick=function(){checkQC2Q(key,i);};
+  b.textContent='Check';b.onclick=function(){checkQC2Q(key,i);};
   ex.parentNode.insertBefore(b,ex.nextSibling);
  });
 });
